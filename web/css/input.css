@@ -67,3 +67,19 @@
   --grid-major: color-mix(in oklab, var(--color-base-content) 22%, transparent);
   --grid-now: var(--color-primary);
 }
+
+/* 状态色点：用语义色变量，深浅主题自动适配；纯色圆点无边框无文字， */
+/* 实际含义（正常/警告/等待/已停用）通过 :title 悬浮提示给出。 */
+.health-dot {
+  display: inline-block;
+  width: 0.625rem;   /* 10px */
+  height: 0.625rem;
+  border-radius: 9999px;
+  background-color: var(--color-base-content);
+  opacity: 0.85;
+  vertical-align: middle;
+}
+.health-dot.is-ok       { background-color: var(--color-success); opacity: 1; }
+.health-dot.is-fail     { background-color: var(--color-error);   opacity: 1; }
+.health-dot.is-waiting  { background-color: var(--color-warning); opacity: 1; }
+.health-dot.is-disabled { background-color: var(--color-base-content); opacity: 0.3; }

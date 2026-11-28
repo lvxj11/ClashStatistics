@@ -19,7 +19,7 @@
         <table class="table table-sm">
             <thead>
                 <tr>
-                    <th class="w-[68px]" title="运行时有效性：由采集动作本身推导，非额外探测。每 60 秒自动刷新">状态</th>
+                    <th class="w-8 text-center" title="运行时有效性：由采集动作本身推导，非额外探测。每 60 秒自动刷新">状态</th>
                     <th>名称</th>
                     <th>类型</th>
                     <th>地址 / 端口</th>
@@ -35,9 +35,9 @@
                 <template x-for="src in sources" :key="src.id">
                     <tr>
                         <td>
-                            <span class="badge badge-sm whitespace-nowrap" :class="healthBadgeClass(src.id)"
+                            <span class="health-dot" :class="healthDotClass(src.id)"
                                   :title="healthTooltip(src.id)"
-                                  x-text="healthLabel(src.id)"></span>
+                                  :aria-label="healthTooltip(src.id)"></span>
                         </td>
                         <td>
                             <span x-text="src.name"></span>
@@ -241,24 +241,14 @@
                     .catch(() => { /* 轮询失败静默，保留上次状态，下个周期再试 */ });
             },
 
-            // 三态徽章：disabled 灰、ok 绿、fail 红、waiting 黄
-            healthBadgeClass(id) {
+            // 状态色点：disabled 灰、ok 绿、fail 红、waiting 黄（文字信息放 tooltip）
+            healthDotClass(id) {
                 const st = (this.health[id] || {}).state || 'waiting';
                 switch (st) {
-                    case 'ok': return 'badge-success';
-                    case 'fail': return 'badge-error';
-                    case 'disabled': return 'badge-ghost';
-                    default: return 'badge-warning';
-                }
-            },
-
-            healthLabel(id) {
-                const st = (this.health[id] || {}).state || 'waiting';
-                switch (st) {
-                    case 'ok': return '正常';
-                    case 'fail': return '警告';
-                    case 'disabled': return '已停用';
-                    default: return '等待';
+                    case 'ok': return 'is-ok';
+                    case 'fail': return 'is-fail';
+                    case 'disabled': return 'is-disabled';
+                    default: return 'is-waiting';
                 }
             },
 

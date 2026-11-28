@@ -43,7 +43,7 @@ cd dist && ./clash-statistics
 
 ## 版本信息
 
-当前版本：v3.1.0
+当前版本：v3.1.1
 
 ## 技术栈
 
